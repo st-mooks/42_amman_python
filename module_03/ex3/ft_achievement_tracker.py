@@ -1,33 +1,40 @@
 import random
 
 
+ALL_ACHIEVEMENTS = [
+    "Big Stick Energy",
+    "Master Baiter",
+    "Hard Mode Enthusiast",
+    "Size Doesn't Matter, DPS Does",
+    "Unsolicited Sword Pic",
+    "The Art of Getting Wood",
+    "Certified Chest Inspector",
+    "Always Comes Prepared",
+    "Taking It Like a Tank",
+    "Fifty Shades of Grind",
+    "One Night Raid",
+    "All Thrust, No Parry",
+    "All Loot, No Booty",
+    "A Very Disappointing Encounter",
+    "Multiple Criticals",
+]
+
+
+ALL_ACHIEVEMENTS_LEN = len(ALL_ACHIEVEMENTS)
+
+
 def gen_player_achievements(min_count: int = 1,
-                            max_count: int = 15) -> set[str]:
-    all_achievements = [
-        "Big Stick Energy",
-        "Master Baiter",
-        "Hard Mode Enthusiast",
-        "Size Doesn't Matter, DPS Does",
-        "Unsolicited Sword Pic",
-        "The Art of Getting Wood",
-        "Certified Chest Inspector",
-        "Always Comes Prepared",
-        "Taking It Like a Tank",
-        "Fifty Shades of Grind",
-        "One Night Raid",
-        "All Thrust, No Parry",
-        "All Loot, No Booty",
-        "A Very Disappointing Encounter",
-        "Multiple Criticals",
-    ]
-    max_index = len(all_achievements) - 1
+                            max_count: int = ALL_ACHIEVEMENTS_LEN) -> set[str]:
+    if max_count > ALL_ACHIEVEMENTS_LEN:
+        max_count = ALL_ACHIEVEMENTS_LEN
+    if max_count < 1:
+        max_count = 1
+    if min_count > max_count:
+        min_count = max_count
+    if min_count < 1:
+        min_count = 1
     count = random.randint(min_count, max_count)
-    achievements = set()
-    i = 0
-    while i < count:
-        achievements.add(all_achievements[random.randint(0, max_index)])
-        i += 1
-    return achievements
+    return set(random.sample(ALL_ACHIEVEMENTS, count))
 
 
 def gen_player(name: str) -> dict:
@@ -39,7 +46,7 @@ def gen_player(name: str) -> dict:
 
 
 def print_unique_achievements(player: dict, players: list[dict]) -> None:
-    players = list(players)
+    players = players.copy()
     players.remove(player)
     unique_achievements = player['achievements']
     for other_player in players:
@@ -55,10 +62,8 @@ if __name__ == "__main__":
     charlie = gen_player("Charlie")
     dylan = gen_player("Dylan")
     all_distinct = alice['achievements'].union(
-        bob['achievements']
-        ).union(
-        charlie['achievements']
-        ).union(
+        bob['achievements'],
+        charlie['achievements'],
         dylan['achievements']
     )
     players = [alice, bob, charlie, dylan]
@@ -72,6 +77,7 @@ if __name__ == "__main__":
     for player in players:
         print_unique_achievements(player, players)
     print()
+    all_achievements_set = set(ALL_ACHIEVEMENTS)
     for player in players:
-        all_others = all_distinct.difference(player['achievements'])
-        print(f"{player['name']} is missing: {all_others}")
+        missing = all_achievements_set.difference(player['achievements'])
+        print(f"{player['name']} is missing: {missing}")
