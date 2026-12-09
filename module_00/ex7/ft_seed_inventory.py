@@ -1,7 +1,13 @@
 def ft_seed_inventory(seed_type: str, quantity: int, unit: str) -> None:
-    remaining = {
-        "packets": f"{quantity} {unit} available",
-        "grams": f"{quantity} {unit} total",
-        "area": f"covers {quantity} square meters"
-    }
-    print(f"{seed_type.capitalize()} seeds: {remaining[unit]}")
+    if unit == "packets":
+        message = (f"{seed_type.capitalize()} "
+                   f"seeds: {quantity} {unit} available")
+    elif unit == "grams":
+        message = (f"{seed_type.capitalize()} "
+                   f"seeds: {quantity} {unit} total")
+    elif unit == "area":
+        message = (f"{seed_type.capitalize()} "
+                   f"seeds: covers {quantity} square meters")
+    else:
+        message = "Unknown unit type"
+    print(message)

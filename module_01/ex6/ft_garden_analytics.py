@@ -11,17 +11,22 @@ class Plant():
 
     class Calls():
         def __init__(self) -> None:
-            self._call_count = {
-                "grow": 0,
-                "age": 0,
-                "show": 0,
-            }
+            self._grow_calls = 0
+            self._age_calls = 0
+            self._show_calls = 0
 
         def increment_call_count(self, func_name: str) -> None:
-            self._call_count[func_name] += 1
+            if func_name == "age":
+                self._age_calls += 1
+            elif func_name == "grow":
+                self._grow_calls += 1
+            elif func_name == "show":
+                self._show_calls += 1
 
-    def get_calls(self) -> dict[str, int]:
-        return self._calls._call_count
+        def get_calls(self) -> None:
+            print(f"Stats: {self._grow_calls} grow, ",
+                  f"{self._age_calls} age, ",
+                  f"{self._show_calls} show")
 
     def show(self) -> None:
         print(f"{self.name}: {round(self._height, 1)}cm, {self._age} days old")
@@ -121,7 +126,16 @@ class Tree(Plant):
     class Calls(Plant.Calls):
         def __init__(self) -> None:
             super().__init__()
-            self._call_count["shade"] = 0
+            self._shade_calls = 0
+
+        def increment_call_count(self, func_name) -> None:
+            super().increment_call_count(func_name)
+            if func_name == "shade":
+                self._shade_calls += 1
+
+        def get_calls(self) -> None:
+            super().get_calls()
+            print(f"{self._shade_calls} shade")
 
     def produce_shade(self) -> None:
         print(f"Tree {self.name} has produced a shade",
@@ -172,10 +186,7 @@ class Seed(Flower):
 
 
 def show_stats(plant: Plant) -> None:
-    stats_dict = plant.get_calls()
-    print("Stats:", end=' | ')
-    for key in stats_dict:
-        print(f"{stats_dict[key]} {key}", end=' | ')
+    plant._calls.get_calls()
     print()
 
 
