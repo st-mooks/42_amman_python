@@ -37,7 +37,7 @@ def gen_player_achievements(min_count: int = 1,
     return set(random.sample(ALL_ACHIEVEMENTS, count))
 
 
-def gen_player(name: str) -> tuple:
+def gen_player(name: str) -> tuple[str, set[str]]:
     player = (
         name,
         gen_player_achievements(),
@@ -45,14 +45,15 @@ def gen_player(name: str) -> tuple:
     return player
 
 
-def print_unique_achievements(player: tuple, players: list[tuple]) -> None:
+def print_unique_achievements(player: tuple[str, set[str]],
+                              players: list[tuple[str, set[str]]]) -> None:
     players = players.copy()
     players.remove(player)
-    unique_achievements = player[1]
+    name, unique_achievements = player
     for other_player in players:
         unique_achievements = unique_achievements.difference(
             other_player[1])
-    print(f"Only {player[0]} has: {unique_achievements}")
+    print(f"Only {name} has: {unique_achievements}")
 
 
 if __name__ == "__main__":
@@ -68,7 +69,8 @@ if __name__ == "__main__":
     )
     players = [alice, bob, charlie, dylan]
     for player in players:
-        print(f"Player {player[0]}: {player[1]}")
+        name, achievements = player
+        print(f"Player {name}: {achievements}")
     print(f"\nAll distinct achievements: {all_distinct}\n")
     common = alice[1]
     for player in players[1:]:
@@ -79,5 +81,6 @@ if __name__ == "__main__":
     print()
     all_achievements_set = set(ALL_ACHIEVEMENTS)
     for player in players:
-        missing = all_achievements_set.difference(player[1])
-        print(f"{player[0]} is missing: {missing}")
+        name, achievements = player
+        missing = all_achievements_set.difference(achievements)
+        print(f"{name} is missing: {missing}")
