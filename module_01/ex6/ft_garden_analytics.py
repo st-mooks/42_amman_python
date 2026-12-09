@@ -17,8 +17,8 @@ class Plant():
                 "show": 0,
             }
 
-        def increment_call_count(self, func: str) -> None:
-            self._call_count[func] += 1
+        def increment_call_count(self, func_name: str) -> None:
+            self._call_count[func_name] += 1
 
     def get_calls(self) -> dict[str, int]:
         return self._calls._call_count
@@ -87,8 +87,8 @@ class Plant():
             print("False")
 
     @classmethod
-    def create_anon_plant(cls) -> Plant:
-        anon_plant = cls("Uknown plant", 0, 0)
+    def create_anon_plant(cls) -> "Plant":
+        anon_plant = cls("Unknown plant", 0, 0)
         return anon_plant
 
 
