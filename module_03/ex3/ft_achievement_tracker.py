@@ -37,22 +37,22 @@ def gen_player_achievements(min_count: int = 1,
     return set(random.sample(ALL_ACHIEVEMENTS, count))
 
 
-def gen_player(name: str) -> dict:
-    player = {
-        "name": name,
-        "achievements": gen_player_achievements(),
-    }
+def gen_player(name: str) -> tuple:
+    player = (
+        name,
+        gen_player_achievements(),
+    )
     return player
 
 
-def print_unique_achievements(player: dict, players: list[dict]) -> None:
+def print_unique_achievements(player: tuple, players: list[tuple]) -> None:
     players = players.copy()
     players.remove(player)
-    unique_achievements = player['achievements']
+    unique_achievements = player[1]
     for other_player in players:
         unique_achievements = unique_achievements.difference(
-            other_player['achievements'])
-    print(f"Only {player['name']} has: {unique_achievements}")
+            other_player[1])
+    print(f"Only {player[0]} has: {unique_achievements}")
 
 
 if __name__ == "__main__":
@@ -61,23 +61,23 @@ if __name__ == "__main__":
     bob = gen_player("Bob")
     charlie = gen_player("Charlie")
     dylan = gen_player("Dylan")
-    all_distinct = alice['achievements'].union(
-        bob['achievements'],
-        charlie['achievements'],
-        dylan['achievements']
+    all_distinct = alice[1].union(
+        bob[1],
+        charlie[1],
+        dylan[1]
     )
     players = [alice, bob, charlie, dylan]
     for player in players:
-        print(f"Player {player['name']}: {player['achievements']}")
+        print(f"Player {player[0]}: {player[1]}")
     print(f"\nAll distinct achievements: {all_distinct}\n")
-    common = alice["achievements"]
+    common = alice[1]
     for player in players[1:]:
-        common = common.intersection(player["achievements"])
+        common = common.intersection(player[1])
     print(f"Common achievements: {common}\n")
     for player in players:
         print_unique_achievements(player, players)
     print()
     all_achievements_set = set(ALL_ACHIEVEMENTS)
     for player in players:
-        missing = all_achievements_set.difference(player['achievements'])
-        print(f"{player['name']} is missing: {missing}")
+        missing = all_achievements_set.difference(player[1])
+        print(f"{player[0]} is missing: {missing}")
