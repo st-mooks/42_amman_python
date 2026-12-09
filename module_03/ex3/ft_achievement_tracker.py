@@ -2,7 +2,7 @@ import random
 
 
 def gen_player_achievements(min_count: int = 1,
-                            max_count: int = 2) -> set[str]:
+                            max_count: int = 15) -> set[str]:
     all_achievements = [
         "Big Stick Energy",
         "Master Baiter",
@@ -20,14 +20,13 @@ def gen_player_achievements(min_count: int = 1,
         "A Very Disappointing Encounter",
         "Multiple Criticals",
     ]
-    achievements_len = all_achievements.__len__() - 1
+    max_index = len(all_achievements) - 1
     count = random.randint(min_count, max_count)
-    achievements = set(
-        [
-            all_achievements[random.randint(1, achievements_len)]
-            for i in range(count)
-        ]
-    )
+    achievements = set()
+    i = 0
+    while i < count:
+        achievements.add(all_achievements[random.randint(0, max_index)])
+        i += 1
     return achievements
 
 
