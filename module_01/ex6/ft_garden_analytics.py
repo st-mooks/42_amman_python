@@ -5,7 +5,7 @@ class Plant():
         self._age: int
         self.set_height(height, initial_set=True)
         self.set_age(age, initial_set=True)
-        self._calls = self.Calls()
+        self.calls = self.Calls()
         print("Created:", end=' ')
         self.show()
 
@@ -30,15 +30,15 @@ class Plant():
 
     def show(self) -> None:
         print(f"{self.name}: {round(self._height, 1)}cm, {self._age} days old")
-        self._calls.increment_call_count("show")
+        self.calls.increment_call_count("show")
 
     def grow(self, growth: float) -> None:
         self._height = self._height + growth
-        self._calls.increment_call_count("grow")
+        self.calls.increment_call_count("grow")
 
     def age(self, days: int) -> None:
         self._age += days
-        self._calls.increment_call_count("age")
+        self.calls.increment_call_count("age")
 
     def simulate_one_week(self, growth_rate: float) -> None:
         self.age(7)
@@ -140,7 +140,7 @@ class Tree(Plant):
     def produce_shade(self) -> None:
         print(f"Tree {self.name} has produced a shade",
               f"of {self._height}cm long and {self.trunk_diameter}cm wide.")
-        self._calls.increment_call_count("shade")
+        self.calls.increment_call_count("shade")
 
     def show(self) -> None:
         super().show()
@@ -186,7 +186,7 @@ class Seed(Flower):
 
 
 def show_stats(plant: Plant) -> None:
-    plant._calls.get_calls()
+    plant.calls.get_calls()
     print()
 
 
