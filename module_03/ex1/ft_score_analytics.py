@@ -1,4 +1,4 @@
-from sys import argv
+import sys
 
 
 def print_scores(argc: int, scores: list[int]) -> None:
@@ -16,7 +16,7 @@ def print_scores(argc: int, scores: list[int]) -> None:
 
 if __name__ == "__main__":
     print("=== Player Score Analytics ===")
-    argv = argv[1:]
+    argv = sys.argv[1:]
     argc = len(argv)
     scores: list[int] = []
     for arg in argv:

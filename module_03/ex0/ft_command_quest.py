@@ -1,7 +1,8 @@
-from sys import argv
+import sys
 
 if __name__ == "__main__":
     print("=== Command Quest ===")
+    argv = sys.argv
     argc = len(argv)
     print(f"Program name: {argv[0][2:]}")
     if argc < 2:

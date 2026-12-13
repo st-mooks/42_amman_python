@@ -1,4 +1,4 @@
-from sys import argv
+import sys
 
 
 def parse_input(argv: list[str]) -> dict[str, int]:
@@ -37,7 +37,7 @@ def find_most_least(
 
 if __name__ == "__main__":
     print("=== Inventory System Analysis ===")
-    argv = argv[1:]
+    argv = sys.argv[1:]
     inventory = parse_input(argv)
     print(f"Got inventory: {inventory}")
     print(f"Item list: {list(inventory.keys())}")
