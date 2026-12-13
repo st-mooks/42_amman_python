@@ -96,8 +96,7 @@ def gen_event(count: int = 1) -> typing.Generator[tuple[str, str], None, None]:
         yield (name, action)
 
 
-def consume_event(
-        event_list: list) -> typing.Generator[tuple[str, str], None, None]:
+def consume_event(event_list: list) -> typing.Iterator[tuple[str, str]]:
     for _ in range(len(event_list)):
         idx = random.randint(0, len(event_list) - 1)
         yield event_list.pop(idx)
